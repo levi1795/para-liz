@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Liz — Para mi princesa</title>
+  <style>
+    html,body{height:100%;margin:0;background:#000;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .floating {position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+    .floating span{position:absolute;white-space:nowrap;font-weight:700;font-size:2.8vmin;color:#ff88cc;user-select:none;text-shadow:0 0 6px #fff,0 0 12px #ff88cc;animation-name:floatUp;animation-timing-function:linear;animation-iteration-count:infinite;}
+    @keyframes floatUp{0%{transform:translateY(110vh) scale(0.6) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translateY(-30vh) scale(1) rotate(360deg);opacity:0}}
+    body{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;}
+    h1{font-size:6vmin;margin:0;text-align:center;color:#ff99ee;text-shadow:0 0 20px #ff77dd,0 0 40px #ff44aa;}
+    h2{font-size:3vmin;margin:5px;text-align:center;color:#ffd6ea;text-shadow:0 0 10px #ff99dd;}
+  </style>
+</head>
+<body>
+  <h1>Para mi princesa Liz</h1>
+  <h2>Con todo mi cariño ❤️</h2>
+
+  <div class="floating" id="floating"></div>
+
+  <script>
+    const words = ["Mi vida","Mi princesa","my only love","mi mundo","chikistrikis","Mi reina","Mi corazón"];
+    const floating = document.getElementById('floating');
+
+    function addFloating(){
+      const span = document.createElement('span');
+      span.textContent = words[Math.floor(Math.random()*words.length)];
+      const size = 16 + Math.random()*20;
+      span.style.fontSize = size + 'px';
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.animationDuration = (5 + Math.random()*5) + 's';
+      floating.appendChild(span);
+      setTimeout(()=>{span.remove();}, 10000);
+    }
+
+    setInterval(addFloating, 400);
+
+    document.addEventListener('pointerdown', e => {
+      for(let i=0;i<3;i++){
+        const span = document.createElement('span');
+        span.textContent = words[Math.floor(Math.random()*words.length)];
+        const size = 18 + Math.random()*22;
+        span.style.fontSize = size + 'px';
+        span.style.left = (e.clientX + (Math.random()*60-30)) + 'px';
+        span.style.top = (e.clientY + (Math.random()*60-30)) + 'px';
+        span.style.animationDuration = (4 + Math.random()*3)+'s';
+        floating.appendChild(span);
+        setTimeout(()=>span.remove(), 8000);
+      }
+    });
+  </script>
+</body>
+</html>
